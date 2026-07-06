@@ -1,0 +1,428 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Syafikah Natasya — Software Engineer</title>
+<link rel="icon" type="image/jpeg" href="images/icon.jpg">
+<meta name="description" content="Full-stack Software Engineer â€” React, Node.js, PostgreSQL, Docker"/>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;700;800&family=Poppins:wght@300;400;500&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+/* DARK MODE (default) */
+:root{--bg:#080810;--nav-bg:rgba(8,8,16,0.75);--ink:#eceef1;--muted:#888e99;--accent:#7c6cff;--pink:#ff6eb3;--teal:#3ecf8e;--card:rgba(255,255,255,0.04);--border:rgba(255,255,255,0.07);--ticker-text:rgba(255,255,255,0.25);--footer-bg:#080810;--footer-border:rgba(255,255,255,0.06)}
+/* LIGHT MODE */
+html.light{--bg:#f5f5fa;--nav-bg:rgba(245,245,250,0.80);--ink:#12121e;--muted:#5a5a7a;--accent:#5a4fe8;--pink:#e8507a;--teal:#1aaa72;--card:rgba(0,0,0,0.04);--border:rgba(0,0,0,0.1);--ticker-text:rgba(0,0,0,0.3);--footer-bg:#12121e;--footer-border:rgba(255,255,255,0.08)}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font-family:'Poppins',sans-serif;overflow-x:hidden;transition:background .4s,color .4s}
+#canvas-bg{position:fixed;top:0;left:0;width:100%;height:100%;z-index:0;pointer-events:none;transition:opacity .4s}
+.content{position:relative;z-index:1}
+nav{position:fixed;top:0;width:100%;z-index:100;padding:1.5rem 2rem;display:flex;justify-content:space-between;align-items:center;background:var(--nav-bg);backdrop-filter:blur(20px);border-bottom:1px solid var(--border);transition:background .4s,border-color .4s}
+.logo{font-family:'Syne',sans-serif;font-weight:800;font-size:1.2rem;letter-spacing:-0.02em}
+.logo span{color:var(--accent)}
+.nav-links{display:flex;gap:2rem;list-style:none}
+.nav-links a{font-family:'JetBrains Mono',monospace;font-size:0.75rem;text-transform:uppercase;letter-spacing:0.1em;color:var(--muted);text-decoration:none;transition:color .3s}
+.nav-links a:hover{color:var(--ink)}
+/* Theme Toggle */
+.theme-toggle{width:40px;height:40px;border-radius:50%;border:1px solid var(--border);background:var(--card);cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:1rem;transition:all .3s;color:var(--ink)}
+.theme-toggle:hover{border-color:var(--accent);transform:rotate(20deg)}
+.nav-right{display:flex;align-items:center;gap:1rem}
+section{min-height:100vh;display:flex;align-items:center;padding:6rem 2rem 4rem}
+.container{max-width:1100px;margin:0 auto;width:100%}
+.hero-label{font-family:'JetBrains Mono',monospace;font-size:0.75rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--teal);margin-bottom:1.5rem;display:flex;align-items:center;gap:.6rem}
+.dot{width:6px;height:6px;border-radius:50%;background:var(--teal);animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:.4}50%{opacity:1}}
+h1{font-family:'Syne',sans-serif;font-size:clamp(3rem,9vw,7.5rem);font-weight:800;line-height:.92;letter-spacing:-0.04em;margin-bottom:2rem}
+h1 .stroke{-webkit-text-stroke:1px var(--accent);color:transparent}
+.hero-sub{max-width:460px;color:var(--muted);font-size:1.05rem;line-height:1.7;margin-bottom:2.5rem}
+.hero-sub strong{color:var(--ink)}
+.btns{display:flex;gap:1rem;flex-wrap:wrap}
+.btn{padding:.8rem 1.8rem;border-radius:8px;font-weight:500;font-size:.9rem;text-decoration:none;transition:all .3s;cursor:pointer;border:none}
+.btn-primary{background:var(--accent);color:#fff}
+.btn-primary:hover{filter:brightness(1.2);transform:translateY(-2px)}
+.btn-ghost{border:1px solid var(--border);color:var(--ink);background:transparent}
+.btn-ghost:hover{border-color:var(--accent);background:rgba(124,108,255,0.1)}
+.ticker{overflow:hidden;border-top:1px solid var(--border);border-bottom:1px solid var(--border);padding:.8rem 0;margin:4rem 0;transition:border-color .4s}
+.ticker-inner{display:flex;gap:3rem;animation:ticker 20s linear infinite;white-space:nowrap}
+.ticker-item{font-family:'JetBrains Mono',monospace;font-size:.75rem;text-transform:uppercase;letter-spacing:.15em;color:var(--ticker-text);transition:color .4s}
+.ticker-item span{color:var(--accent);margin-right:.5rem}
+@keyframes ticker{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+.section-label{font-family:'JetBrains Mono',monospace;font-size:.7rem;letter-spacing:.2em;text-transform:uppercase;color:var(--accent);margin-bottom:1rem}
+h2{font-family:'Syne',sans-serif;font-size:clamp(2.5rem,6vw,5rem);font-weight:800;letter-spacing:-0.03em;margin-bottom:3rem;line-height:1}
+.projects{display:grid;gap:1.5rem}
+.proj-card{background:var(--card);border:1px solid var(--border);border-radius:20px;padding:2.5rem;display:grid;grid-template-columns:1fr auto;gap:2rem;align-items:start;transition:all .4s cubic-bezier(.16,1,.3,1);backdrop-filter:blur(10px)}
+.proj-card:hover{border-color:var(--accent);background:rgba(124,108,255,0.06);transform:translateY(-4px)}
+.proj-num{font-family:'JetBrains Mono',monospace;font-size:.7rem;color:var(--muted-2,var(--muted));margin-bottom:.8rem}
+.proj-title{font-family:'Syne',sans-serif;font-size:1.7rem;font-weight:700;margin-bottom:.8rem}
+.proj-desc{color:var(--muted);font-size:.9rem;line-height:1.7;margin-bottom:1.2rem}
+.tags{display:flex;gap:.5rem;flex-wrap:wrap}
+.tag{font-family:'JetBrains Mono',monospace;font-size:.68rem;padding:.3rem .7rem;border:1px solid var(--border);border-radius:4px;color:var(--muted)}
+.arrow-btn{width:48px;height:48px;border-radius:50%;border:1px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:1.2rem;color:var(--muted);transition:all .3s;flex-shrink:0}
+.proj-mock{width:100%;height:140px;border-radius:12px;margin-bottom:1.5rem;overflow:hidden;position:relative;border:1px solid var(--border)}
+.proj-mock-bar{height:28px;display:flex;align-items:center;gap:6px;padding:0 12px;background:rgba(0,0,0,0.15)}
+.proj-mock-dot{width:8px;height:8px;border-radius:50%}
+.proj-mock-body{position:absolute;inset:28px 0 0 0;display:flex;gap:6px;padding:8px}
+.proj-card:hover .arrow-btn{border-color:var(--accent);color:var(--accent);transform:rotate(45deg)}
+.stack-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:1rem;margin-top:2rem}
+.stack-item{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:1rem;text-align:center;font-family:'JetBrains Mono',monospace;font-size:.75rem;color:var(--muted);transition:all .3s}
+.stack-item:hover{border-color:var(--accent);color:var(--ink);background:rgba(124,108,255,0.06)}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center}
+.about-text p{color:var(--muted);font-size:1rem;line-height:1.85;margin-bottom:1.2rem}
+.about-text p strong{color:var(--ink)}
+.exp-list{display:flex;flex-direction:column;gap:1.5rem}
+.exp-item{padding:1.5rem;background:var(--card);border:1px solid var(--border);border-radius:14px;backdrop-filter:blur(10px);transition:background .4s,border-color .4s}
+.exp-top{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:.3rem}
+.exp-role{font-family:'Syne',sans-serif;font-weight:700;font-size:1.1rem}
+.exp-date{font-family:'JetBrains Mono',monospace;font-size:.65rem;color:var(--muted)}
+.exp-co{font-size:.85rem;color:var(--accent);margin-bottom:.6rem}
+.exp-desc{font-size:.85rem;color:var(--muted);line-height:1.7}
+footer{background:var(--footer-bg);border-top:1px solid var(--footer-border);padding:6rem 2rem;text-align:center;position:relative;z-index:1;transition:background .4s}
+.footer-cta{font-family:'Syne',sans-serif;font-size:clamp(3rem,8vw,7rem);font-weight:800;letter-spacing:-0.04em;line-height:.9;margin-bottom:2rem}
+.footer-cta a{text-decoration:none;color:#eceef1;transition:color .3s}
+.footer-cta a:hover{color:var(--accent)}
+.footer-links{display:flex;gap:2rem;justify-content:center;flex-wrap:wrap;margin-bottom:3rem}
+.footer-links a{color:var(--muted);font-size:.9rem;text-decoration:none;transition:color .3s}
+.footer-links a:hover{color:var(--ink)}
+.footer-bottom{font-family:'JetBrains Mono',monospace;font-size:.7rem;color:rgba(255,255,255,.4)}
+html.light .footer-bottom{color:rgba(255,255,255,.5)}
+:root{--muted-2:#6b7280}
+html.light{--muted-2:#6b7280}
+.reveal{opacity:0;transform:translateY(40px)}
+/* Nav icon links */
+.nav-icon-link{color:var(--muted);transition:color .3s;display:flex;align-items:center;padding:.3rem}
+.nav-icon-link:hover{color:var(--ink)}
+/* Theme Slider Bar */
+#theme-bar{position:fixed;bottom:0;left:0;right:0;z-index:200;display:flex;justify-content:center;align-items:center;padding:1.2rem 2rem 1.6rem;background:linear-gradient(to top, rgba(8,8,16,0.95) 0%, transparent 100%);pointer-events:none}
+html.light #theme-bar{background:linear-gradient(to top,rgba(245,245,250,0.95) 0%,transparent 100%)}
+#theme-track{position:relative;width:min(500px,80vw);height:48px;pointer-events:all;cursor:pointer;display:flex;align-items:center}
+#track-ticks{position:absolute;left:0;right:0;height:100%;display:flex;align-items:center;justify-content:space-between;padding:0 24px}
+.tick{width:1px;background:var(--muted);opacity:0.25;transition:opacity .3s,height .3s}
+#theme-thumb{position:absolute;top:50%;transform:translate(-50%,-50%);width:40px;height:40px;border-radius:50%;background:var(--accent);color:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 0 20px rgba(124,108,255,0.5);cursor:grab;transition:background .3s,box-shadow .3s;user-select:none;z-index:10}
+#theme-thumb:active{cursor:grabbing}
+html.light #theme-thumb{background:#1aaa72;box-shadow:0 0 20px rgba(26,170,114,0.5)}
+@media(max-width:768px){
+  .about-grid{grid-template-columns:1fr}
+  .proj-card{grid-template-columns:1fr}
+  .arrow-btn{display:none}
+  .nav-links{display:none}
+}
+</style>
+</head>
+<body>
+<canvas id="canvas-bg"></canvas>
+<div class="content">
+
+<nav>
+  <div class="logo">SN<span>.</span>dev</div>
+  <ul class="nav-links">
+    <li><a href="index.html#work">&larr; Back</a></li>
+    
+    
+    
+  </ul>
+  <div class="nav-right">
+    <a href="https://github.com/pkasyaaaaa" target="_blank" class="nav-icon-link" title="GitHub" aria-label="GitHub">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
+    </a>
+    <a href="https://www.linkedin.com/in/syafikah-natasya-1862592b0/" target="_blank" class="nav-icon-link" title="LinkedIn" aria-label="LinkedIn">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+    </a>
+    <a href="resume.pdf" download class="btn btn-ghost" style="font-size:.78rem;padding:.5rem 1rem;display:flex;align-items:center;gap:.4rem">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+      Resume
+    </a>
+    <a href="mailto:syafikahnatasya31@gmail.com" class="btn btn-primary" style="font-size:.8rem;padding:.6rem 1.2rem">Hire me</a>
+  </div>
+</nav>
+
+<style>
+.pd-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:1.5rem;margin:3rem 0}
+.pd-stat{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:1.5rem;text-align:center;backdrop-filter:blur(10px);transition:all .3s}
+.pd-stat:hover{border-color:var(--accent);transform:translateY(-3px)}
+.pd-stat-num{font-family:'Syne',sans-serif;font-size:2.2rem;font-weight:800;color:var(--accent);line-height:1}
+.pd-stat-label{font-family:'JetBrains Mono',monospace;font-size:.65rem;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);margin-top:.4rem}
+.pd-features{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1.2rem;margin:2rem 0}
+.pd-feature{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:1.8rem;transition:all .3s;backdrop-filter:blur(10px)}
+.pd-feature:hover{border-color:var(--accent);background:rgba(124,108,255,0.06);transform:translateY(-3px)}
+.pd-feature-icon{width:44px;height:44px;border-radius:12px;background:rgba(124,108,255,0.12);border:1px solid rgba(124,108,255,0.2);display:flex;align-items:center;justify-content:center;margin-bottom:1rem;color:var(--accent)}
+.pd-feature-title{font-family:'Syne',sans-serif;font-weight:700;font-size:1rem;margin-bottom:.5rem}
+.pd-feature-desc{color:var(--muted);font-size:.85rem;line-height:1.6}
+.pd-tech-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1rem;margin:2rem 0}
+.pd-tech-item{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:1.2rem 1.5rem;display:flex;align-items:center;gap:1rem;transition:all .3s}
+.pd-tech-item:hover{border-color:var(--teal);transform:translateX(4px)}
+.pd-tech-dot{width:8px;height:8px;border-radius:50%;flex-shrink:0}
+.pd-tech-name{font-family:'JetBrains Mono',monospace;font-size:.8rem;color:var(--ink)}
+.pd-tech-role{font-size:.72rem;color:var(--muted);margin-top:.15rem}
+.pd-section-title{font-family:'Syne',sans-serif;font-size:1.4rem;font-weight:700;margin-bottom:1.2rem;display:flex;align-items:center;gap:.8rem}
+.pd-section-title::before{content:'';width:3px;height:1.4rem;background:var(--accent);border-radius:2px}
+.pd-divider{border:none;border-top:1px solid var(--border);margin:3.5rem 0}
+</style>
+
+<section id="project-hero" style="min-height:40vh; padding-top:12rem; align-items:flex-start;">
+  <div class="container">
+    <div class="hero-label reveal">05 / Campus Platform</div>
+    <h1 class="reveal" style="font-size: clamp(2.5rem, 6vw, 4.5rem); margin-bottom:1.5rem;">VolunteerMatch</h1>
+    <p class="hero-sub reveal" style="max-width:680px; margin-bottom:1.5rem; font-size:1.1rem;">Campus volunteer management system â€” connecting students to opportunities, tracking participation, and automating certificate generation.</p>
+    <div class="tags reveal" style="margin-bottom:2rem;">
+      <span class="tag">React</span><span class="tag">PHP</span><span class="tag">MySQL</span>
+    </div>
+    <!-- Stats Bar -->
+    <div class="pd-stats reveal">
+      <div class="pd-stat">
+        <div class="pd-stat-num">Camp</div>
+        <div class="pd-stat-label">Campus Platform</div>
+      </div>
+      <div class="pd-stat">
+        <div class="pd-stat-num">PDF</div>
+        <div class="pd-stat-label">Auto Certificate</div>
+      </div>
+      <div class="pd-stat">
+        <div class="pd-stat-num">Live</div>
+        <div class="pd-stat-label">Attendance Track</div>
+      </div>
+      <div class="pd-stat">
+        <div class="pd-stat-num">RBAC</div>
+        <div class="pd-stat-label">Multi-role Users</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="project-gallery" style="min-height:auto; padding:2rem 2rem 0;">
+  <div class="container">
+    <div style="display:flex; flex-wrap:wrap; gap:2rem; justify-content:center;">
+      <div class="reveal" style="flex:1; min-width:300px; background:var(--card); border:1px solid var(--border); border-radius:20px; overflow:hidden; padding:2rem; display:flex; justify-content:center; align-items:center;">
+        <img src="images/volunteermatch.jpg" alt="VolunteerMatch Screenshot 1" style="max-width:100%; height:auto; border-radius:12px; border:1px solid var(--border);">
+      </div>
+      <div class="reveal" style="flex:1; min-width:300px; background:var(--card); border:1px solid var(--border); border-radius:20px; overflow:hidden; padding:2rem; display:flex; justify-content:center; align-items:center;">
+        <img src="images/volunteermatch2.jpg" alt="VolunteerMatch Screenshot 2" style="max-width:100%; height:auto; border-radius:12px; border:1px solid var(--border);">
+      </div>
+    </div>
+  </div>
+</section>
+
+<section style="min-height:auto; padding:4rem 2rem 6rem;">
+  <div class="container">
+
+    <!-- Key Features -->
+    <div class="pd-section-title reveal">Key Features</div>
+    <div class="pd-features reveal">
+      <div class="pd-feature">
+        <div class="pd-feature-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg></div>
+        <div class="pd-feature-title">Opportunity Publishing</div>
+        <div class="pd-feature-desc">Organisers can create and publish volunteer events with date, location, capacity limits, and skill requirements.</div>
+      </div>
+      <div class="pd-feature">
+        <div class="pd-feature-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></div>
+        <div class="pd-feature-title">Online Registration</div>
+        <div class="pd-feature-desc">Students browse and register for activities in a few clicks â€” no paper forms, no manual tracking.</div>
+      </div>
+      <div class="pd-feature">
+        <div class="pd-feature-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg></div>
+        <div class="pd-feature-title">Attendance Tracking</div>
+        <div class="pd-feature-desc">Real-time attendance management per event, with digital check-in and automatic participation logging.</div>
+      </div>
+      <div class="pd-feature">
+        <div class="pd-feature-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg></div>
+        <div class="pd-feature-title">Auto Certificate Generation</div>
+        <div class="pd-feature-desc">System auto-generates personalised participation certificates upon event completion â€” downloadable as PDF.</div>
+      </div>
+    </div>
+
+    <hr class="pd-divider">
+
+    <!-- Tech Breakdown -->
+    <div class="pd-section-title reveal">Tech Breakdown</div>
+    <div class="pd-tech-grid reveal">
+      <div class="pd-tech-item">
+        <div class="pd-tech-dot" style="background:var(--accent)"></div>
+        <div><div class="pd-tech-name">React</div><div class="pd-tech-role">Frontend UI</div></div>
+      </div>
+      <div class="pd-tech-item">
+        <div class="pd-tech-dot" style="background:var(--teal)"></div>
+        <div><div class="pd-tech-name">PHP</div><div class="pd-tech-role">Backend Logic & API</div></div>
+      </div>
+      <div class="pd-tech-item">
+        <div class="pd-tech-dot" style="background:var(--pink)"></div>
+        <div><div class="pd-tech-name">MySQL</div><div class="pd-tech-role">Database</div></div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<footer id="contact">
+  <div class="footer-cta reveal">
+    <a href="mailto:syafikahnatasya31@gmail.com">Let's work<br>together.</a>
+  </div>
+  <div class="footer-links reveal">
+    <a href="mailto:syafikahnatasya31@gmail.com">syafikahnatasya31@gmail.com</a>
+    <a href="tel:+60134510430">+60 13-451 0430</a>
+    <a href="https://github.com/pkasyaaaaa" target="_blank">GitHub</a>
+    <a href="https://www.linkedin.com/in/syafikah-natasya-1862592b0/" target="_blank">LinkedIn</a>
+    <a href="resume.pdf" download>Resume â†“</a>
+  </div>
+  <div class="footer-bottom reveal">&copy; <span id="yr"></span> Nurul Syafikah Natasya Binti Mohd Salleh Â· Kuala Lumpur, Malaysia</div>
+</footer>
+
+<!-- ===== THEME SLIDER (fixed bottom) ===== -->
+<div id="theme-bar">
+  <div id="theme-track">
+    <div id="track-ticks"></div>
+    <div id="theme-thumb" title="Drag to change theme">
+      <svg id="thumb-icon" width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2zm0 18a8 8 0 1 1 8-8 8 8 0 0 1-8 8zm0-14a6 6 0 0 0 0 12V6z"/></svg>
+    </div>
+  </div>
+</div>
+
+</div>
+
+<script>
+// --- Three.js 3D Particle Field ---
+const canvas = document.getElementById('canvas-bg');
+const renderer = new THREE.WebGLRenderer({canvas, antialias:true, alpha:true});
+renderer.setSize(window.innerWidth, window.innerHeight);
+renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+
+const scene = new THREE.Scene();
+const camera = new THREE.PerspectiveCamera(75, window.innerWidth/window.innerHeight, 0.1, 1000);
+camera.position.z = 30;
+
+// Particles
+const geo = new THREE.BufferGeometry();
+const count = 2500;
+const pos = new Float32Array(count * 3);
+const colors = new Float32Array(count * 3);
+const c1 = new THREE.Color('#7c6cff');
+const c2 = new THREE.Color('#3ecf8e');
+const c3 = new THREE.Color('#ff6eb3');
+const palette = [c1, c2, c3];
+
+for(let i=0;i<count;i++){
+  pos[i*3] = (Math.random()-0.5)*120;
+  pos[i*3+1] = (Math.random()-0.5)*120;
+  pos[i*3+2] = (Math.random()-0.5)*80;
+  const col = palette[Math.floor(Math.random()*3)];
+  colors[i*3] = col.r;
+  colors[i*3+1] = col.g;
+  colors[i*3+2] = col.b;
+}
+geo.setAttribute('position', new THREE.BufferAttribute(pos,3));
+geo.setAttribute('color', new THREE.BufferAttribute(colors,3));
+
+const mat = new THREE.PointsMaterial({size:0.18,vertexColors:true,transparent:true,opacity:0.7,sizeAttenuation:true});
+const particles = new THREE.Points(geo, mat);
+scene.add(particles);
+
+// Mouse parallax
+let mouse = {x:0, y:0};
+document.addEventListener('mousemove', e=>{
+  mouse.x = (e.clientX/window.innerWidth - 0.5)*0.3;
+  mouse.y = (e.clientY/window.innerHeight - 0.5)*0.3;
+});
+
+// Scroll-based camera
+let scrollY = 0;
+window.addEventListener('scroll', ()=>{ scrollY = window.scrollY; });
+
+// Resize
+window.addEventListener('resize', ()=>{
+  camera.aspect = window.innerWidth/window.innerHeight;
+  camera.updateProjectionMatrix();
+  renderer.setSize(window.innerWidth, window.innerHeight);
+});
+
+// Animate
+const clock = new THREE.Clock();
+function animate(){
+  requestAnimationFrame(animate);
+  const t = clock.getElapsedTime();
+  particles.rotation.y = t * 0.03 + mouse.x;
+  particles.rotation.x = t * 0.015 + mouse.y;
+  camera.position.y = -scrollY * 0.008;
+  renderer.render(scene, camera);
+}
+animate();
+
+// --- GSAP ScrollTrigger Reveals ---
+gsap.registerPlugin(ScrollTrigger);
+gsap.utils.toArray('.reveal').forEach(el=>{
+  gsap.fromTo(el,
+    {opacity:0, y:50},
+    {opacity:1, y:0, duration:1, ease:'power3.out',
+     scrollTrigger:{trigger:el, start:'top 88%', toggleActions:'play none none none'}}
+  );
+});
+
+document.getElementById('yr').textContent = new Date().getFullYear();
+
+// ===== THEME SLIDER =====
+const htmlEl = document.documentElement;
+const thumb = document.getElementById('theme-thumb');
+const track = document.getElementById('theme-track');
+const ticksCont = document.getElementById('track-ticks');
+const TICK_COUNT = 28;
+for(let i=0;i<TICK_COUNT;i++){
+  const t = document.createElement('div');
+  t.className='tick';
+  const big = i===0||i===TICK_COUNT-1||i===Math.floor(TICK_COUNT/2);
+  t.style.height = big ? '18px' : '10px';
+  ticksCont.appendChild(t);
+}
+function getTrackBounds(){ const r=track.getBoundingClientRect(); return {left:r.left+24,width:r.width-48}; }
+function setThumbPos(ratio){
+  const {left,width}=getTrackBounds();
+  thumb.style.left=(left-track.getBoundingClientRect().left+ratio*width+24)+'px';
+  const isLight=ratio>0.5;
+  htmlEl.classList.toggle('light',isLight);
+  mat.opacity=isLight?0.3:0.7;
+  localStorage.setItem('theme',isLight?'light':'dark');
+  // sun SVG for light, moon for dark
+  thumb.querySelector('svg').innerHTML=isLight
+    ?'<circle cx="12" cy="12" r="5"/><line x1="12" y1="2" x2="12" y2="4" stroke="currentColor" stroke-width="2"/><line x1="12" y1="20" x2="12" y2="22" stroke="currentColor" stroke-width="2"/><line x1="2" y1="12" x2="4" y2="12" stroke="currentColor" stroke-width="2"/><line x1="20" y1="12" x2="22" y2="12" stroke="currentColor" stroke-width="2"/><line x1="4.93" y1="4.93" x2="6.34" y2="6.34" stroke="currentColor" stroke-width="2"/><line x1="17.66" y1="17.66" x2="19.07" y2="19.07" stroke="currentColor" stroke-width="2"/><line x1="4.93" y1="19.07" x2="6.34" y2="17.66" stroke="currentColor" stroke-width="2"/><line x1="17.66" y1="6.34" x2="19.07" y2="4.93" stroke="currentColor" stroke-width="2"/>'
+    :'<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" fill="currentColor"/>';
+  // update ticks
+  document.querySelectorAll('.tick').forEach((tk,i)=>{
+    const pos=i/(TICK_COUNT-1);
+    tk.style.opacity=Math.abs(pos-ratio)<0.15?'0.8':'0.2';
+  });
+}
+let dragging=false,startX=0,startRatio=0,currentRatio=0;
+const savedTheme=localStorage.getItem('theme');
+currentRatio=savedTheme==='light'?0.75:0.25;
+window.addEventListener('load',()=>setThumbPos(currentRatio));
+window.addEventListener('resize',()=>setThumbPos(currentRatio));
+thumb.addEventListener('mousedown',e=>{dragging=true;startX=e.clientX;startRatio=currentRatio;e.preventDefault();});
+thumb.addEventListener('touchstart',e=>{dragging=true;startX=e.touches[0].clientX;startRatio=currentRatio;},{passive:true});
+document.addEventListener('mousemove',e=>{
+  if(!dragging)return;
+  const {width}=getTrackBounds();
+  const delta=(e.clientX-startX)/width;
+  currentRatio=Math.max(0,Math.min(1,startRatio+delta));
+  setThumbPos(currentRatio);
+});
+document.addEventListener('touchmove',e=>{
+  if(!dragging)return;
+  const {width}=getTrackBounds();
+  const delta=(e.touches[0].clientX-startX)/width;
+  currentRatio=Math.max(0,Math.min(1,startRatio+delta));
+  setThumbPos(currentRatio);
+},{passive:true});
+document.addEventListener('mouseup',()=>{if(dragging){dragging=false;currentRatio=currentRatio>0.5?1:0;setThumbPos(currentRatio);}});
+document.addEventListener('touchend',()=>{if(dragging){dragging=false;currentRatio=currentRatio>0.5?1:0;setThumbPos(currentRatio);}});
+track.addEventListener('click',e=>{
+  if(e.target===thumb)return;
+  const {left,width}=getTrackBounds();
+  currentRatio=Math.max(0,Math.min(1,(e.clientX-left)/width));
+  currentRatio=currentRatio>0.5?1:0;
+  setThumbPos(currentRatio);
+});
+</script>
+</body>
+</html>
+
+
